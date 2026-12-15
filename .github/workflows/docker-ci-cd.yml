@@ -27,7 +27,7 @@ jobs:
         if: github.event_name == 'push'
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          username: meenakshisunil
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and push backend
@@ -37,8 +37,8 @@ jobs:
           file: ./Dockerfile
           push: ${{ github.event_name == 'push' }}
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/hospital-backend:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/hospital-backend:${{ github.sha }}
+            meenakshisunil/hospital-backend:latest
+            meenakshisunil/hospital-backend:${{ github.sha }}
 
       - name: Build and push frontend
         uses: docker/build-push-action@v6
@@ -47,5 +47,5 @@ jobs:
           file: ./frontend/Dockerfile
           push: ${{ github.event_name == 'push' }}
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/hospital-frontend:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/hospital-frontend:${{ github.sha }}
+            meenakshisunil/hospital-frontend:latest
+            meenakshisunil/hospital-frontend:${{ github.sha }}
