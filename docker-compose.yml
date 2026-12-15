@@ -1,0 +1,17 @@
+
+services:
+  backend:
+    image: hospital-backend:1.0
+    container_name: hospital-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.docker
+    restart: unless-stopped
+
+  frontend:
+    image: hospital-frontend:1.0
+    container_name: hospital-frontend
+    ports:
+      - "5173:80"
+    restart: unless-stopped

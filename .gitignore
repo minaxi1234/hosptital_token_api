@@ -38,3 +38,21 @@ ENV/
 .idea/
 *.swp
 *.swo
+# Python virtual environments
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Node dependencies
+node_modules/
+
+# Frontend production build
+frontend/dist/
+
+# Testing
+.pytest_cache/
+.coverage
+alembic/versions_backup/
+.env.docker
